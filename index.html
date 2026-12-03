@@ -206,7 +206,7 @@ ol.todo { padding-left:1.3em; } ol.todo li { margin-bottom:.4em; }
       <form class="unit-form" id="unitForm" novalidate>
         <label for="unitInput">What is your unit number?</label>
         <div class="unit-row">
-          <input id="unitInput" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="806" value="${esc(prefill || '')}">
+          <input id="unitInput" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="999" value="${esc(prefill || '')}">
           <button class="btn big" type="submit">Start</button>
         </div>
       </form>
@@ -215,7 +215,7 @@ ol.todo { padding-left:1.3em; } ol.todo li { margin-bottom:.4em; }
     $('#unitForm').addEventListener('submit', e => {
       e.preventDefault();
       const raw = $('#unitInput').value.trim(), no = raw.replace(/\D/g, '').replace(/^0+/, '');
-      if (!no) return start('', 'Please type your unit number, for example 806.');
+      if (!no) return start('', 'Please type your unit number, for example 999.');
       const u = D.units[no];
       if (!u) return start(raw, `We couldn't find unit <b>${esc(raw)}</b>. Units are numbered floor then stack: 201–210 up to 1101–1110, plus 101, 102, 105, 106, 107 and 110 on the ground floor. Please check the number and try again.`);
       S.unitNo = no;
