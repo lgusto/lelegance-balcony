@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Start Here – L'Elegance Balcony Tile</title>
+<style>
+:root { --navy:#1f3a5f; --gold:#a98a52; --gold-dark:#8a6f3e; --teal:#2a8f96; --ink:#222; --muted:#5d6670;
+        --line:#d9dde2; --bg:#f5f3ee; --card:#fff; --warn:#9a3b00; --ok:#1d6b3a; }
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; font:18px/1.5 "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+img { max-width:100%; height:auto; display:block; }
+h1, h2, h3 { color:var(--navy); line-height:1.2; margin:0 0 .5em; }
+h1 { font-size:2.6rem; } h2 { font-size:1.75rem; } h3 { font-size:1.15rem; }
+h2:focus { outline:none; }
+p { margin:0 0 .9em; }
+.wrap { max-width:980px; margin:0 auto; padding:0 20px; }
+.top { background:#fff; border-bottom:1px solid var(--line); }
+.top .wrap { display:flex; align-items:center; gap:16px; padding-top:12px; padding-bottom:12px; }
+.top img { height:44px; width:auto; }
+.top .t { flex:1; font-weight:600; color:var(--navy); }
+.linkbtn { background:none; border:0; padding:6px 4px; font:inherit; font-size:.95rem; color:var(--teal); text-decoration:underline; cursor:pointer; }
+.draft { background:#fff3cd; color:#6b4e00; border-bottom:1px solid #e6cf85; text-align:center; padding:8px 12px; font-weight:600; font-size:.95rem; }
+main { padding:28px 0 120px; }
+
+.hero { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:40px 32px; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,.05); }
+.hero .lead { font-size:1.15rem; max-width:620px; margin:0 auto 1.4em; color:#333; }
+.unit-form label { display:block; font-weight:600; font-size:1.2rem; margin-bottom:10px; color:var(--navy); }
+.unit-row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.unit-row input { font:inherit; font-size:2rem; font-weight:600; width:210px; text-align:center; padding:10px 12px; border:2px solid var(--navy); border-radius:10px; }
+.btn { font:inherit; font-weight:700; border:0; border-radius:10px; padding:14px 26px; background:var(--gold); color:#fff; cursor:pointer; }
+.btn:hover { background:var(--gold-dark); }
+.btn:disabled { background:#c9c9c9; cursor:not-allowed; }
+.btn.big { font-size:1.7rem; padding:12px 44px; letter-spacing:.02em; }
+.btn.ghost { background:#fff; color:var(--navy); border:2px solid var(--navy); }
+.btn.ghost:hover { background:#eef2f7; }
+:focus-visible { outline:3px solid var(--teal); outline-offset:2px; }
+.msg { margin:22px auto 0; max-width:640px; text-align:left; padding:16px 18px; border-radius:10px; border:1px solid; }
+.msg.err { background:#fdecea; border-color:#f1b5ae; color:#7a1c12; }
+.note { background:#eef6f7; border:1px solid #c2dfe2; border-radius:10px; padding:14px 16px; margin:0 0 18px; }
+.note.wait { background:#fff8e6; border-color:#ecd391; }
+.facts { display:flex; flex-wrap:wrap; gap:12px; margin:18px 0; padding:0; list-style:none; }
+.facts li { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 16px; min-width:150px; }
+.facts b { display:block; font-size:1.35rem; color:var(--navy); }
+.facts span { font-size:.9rem; color:var(--muted); }
+
+.progress { display:flex; align-items:center; gap:10px; margin:0 0 18px; color:var(--muted); font-size:.95rem; }
+.dots { display:flex; gap:6px; }
+.dots i { width:26px; height:6px; border-radius:3px; background:#d5d8dc; }
+.dots i.done { background:var(--gold); } .dots i.now { background:var(--navy); }
+.panel { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:26px 26px 22px; box-shadow:0 2px 10px rgba(0,0,0,.05); }
+.opts { display:grid; gap:14px; margin:18px 0; }
+.opts.two { grid-template-columns:repeat(2, 1fr); }
+.opts.three { grid-template-columns:repeat(3, 1fr); }
+.opt { position:relative; display:flex; flex-direction:column; gap:8px; border:2px solid var(--line); border-radius:12px; padding:14px; cursor:pointer; background:#fff; }
+.opt:hover { border-color:#9fb3c8; }
+.opt.sel { border-color:var(--navy); background:#f3f7fb; box-shadow:0 0 0 2px var(--navy) inset; }
+.opt input { position:absolute; top:14px; right:14px; width:24px; height:24px; accent-color:var(--navy); }
+.opt .media { border-radius:8px; overflow:hidden; border:1px solid var(--line); background:#fff; }
+.opt .media img { width:100%; }
+.opt .media img + img { border-top:1px solid var(--line); }
+.opt-name { font-weight:700; color:var(--navy); font-size:1.08rem; padding-right:34px; }
+.opt.nomedia .opt-name { padding-right:40px; }
+.opt-desc { font-size:.95rem; color:#3c434a; }
+.opt-price { margin-top:auto; font-weight:700; font-size:1.1rem; color:var(--ok); }
+.opt-price.zero { color:var(--muted); font-weight:600; }
+.side { display:grid; grid-template-columns:1fr 240px; gap:20px; align-items:start; }
+.side img { border:1px solid var(--line); border-radius:8px; background:#fff; }
+.plan { margin:8px 0 0; }
+.plan img { width:100%; border:1px solid var(--line); border-radius:8px; }
+.plan figcaption, .cap { font-size:.88rem; color:var(--muted); margin-top:6px; }
+.fields { display:grid; grid-template-columns:1fr 1fr; gap:14px 18px; margin:14px 0; }
+.fields .full { grid-column:1 / -1; }
+.fields label { display:block; font-weight:600; font-size:.95rem; margin-bottom:4px; }
+.fields input[type=text], .fields input[type=email], .fields input[type=tel] { width:100%; font:inherit; padding:10px 12px; border:1.5px solid #9aa3ad; border-radius:8px; }
+.fields .bad { border-color:#c0392b; background:#fff6f5; }
+.check { display:flex; gap:12px; align-items:flex-start; margin:14px 0; cursor:pointer; }
+.check input { width:24px; height:24px; margin-top:2px; accent-color:var(--navy); flex:none; }
+.errline { color:#a3261a; font-weight:600; min-height:1.5em; margin:6px 0 0; }
+.nav { display:flex; justify-content:space-between; gap:12px; margin-top:22px; }
+
+.totalbar { position:fixed; left:0; right:0; bottom:0; background:var(--navy); color:#fff; z-index:5; }
+.totalbar .wrap { display:flex; justify-content:space-between; align-items:center; gap:12px; padding-top:12px; padding-bottom:12px; }
+.totalbar b { font-size:1.4rem; }
+.totalbar small { opacity:.85; }
+
+table.sum { width:100%; border-collapse:collapse; margin:10px 0 16px; }
+table.sum td { padding:9px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+table.sum td.n { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+table.sum tr.tot td { font-weight:700; font-size:1.2rem; color:var(--navy); border-top:2px solid var(--navy); }
+table.sum .k { color:var(--muted); font-size:.9rem; display:block; }
+ol.todo { padding-left:1.3em; } ol.todo li { margin-bottom:.4em; }
+.printrow { display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin:18px 0 6px; }
+
+.paper { background:#fff; color:#000; max-width:8.5in; margin:28px auto 0; padding:.5in; border:1px solid #bbb; box-shadow:0 3px 14px rgba(0,0,0,.15);
+         font:10pt/1.35 "Segoe UI", Helvetica, Arial, sans-serif; }
+.paper .ph { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+.paper .ph img { height:58px; width:auto; }
+.paper .ph img.le { height:40px; }
+.paper .hd { text-align:center; margin:8px 0 10px; }
+.paper .hd .f { font-weight:700; font-size:12pt; }
+.paper .hd .s { font-size:8.5pt; color:#333; }
+.paper .hd .tt { font-weight:700; font-size:15pt; letter-spacing:.04em; margin-top:6px; color:#000; }
+.paper .pdraft { border:2px solid #b00; color:#b00; text-align:center; font-weight:700; padding:4px; margin:6px 0; }
+.paper table { width:100%; border-collapse:collapse; }
+.paper table.id td { border:1px solid #888; padding:4px 6px; }
+.paper table.id td.l { background:#eee; font-weight:600; width:17%; white-space:nowrap; }
+.paper .psec { margin-top:10px; break-inside:avoid; page-break-inside:avoid; }
+.paper h4 { margin:0 0 4px; padding:3px 6px; background:#1f3a5f; color:#fff; font-size:10pt; letter-spacing:.02em; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.paper p { margin:0 0 4px; font-size:9pt; }
+.paper table.o td, .paper table.o th { border:1px solid #888; padding:3px 6px; font-size:9pt; vertical-align:top; text-align:left; }
+.paper table.o th { background:#eee; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.paper table.o td.p { text-align:right; white-space:nowrap; width:13%; }
+.paper table.o td.c { text-align:center; width:7%; font-size:12pt; line-height:1; }
+.paper table.o td.nm { width:30%; }
+.paper table.o tr.on td { font-weight:700; background:#f4efe3; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.paper .box { display:inline-block; width:13px; height:13px; border:1.5px solid #000; line-height:11px; font-size:11px; text-align:center; vertical-align:middle; font-weight:700; }
+.paper table.t { width:60%; margin-left:auto; }
+.paper table.t td { padding:3px 6px; border-bottom:1px solid #aaa; }
+.paper table.t td.p { text-align:right; font-variant-numeric:tabular-nums; }
+.paper table.t tr.tot td { font-weight:700; font-size:11pt; border-top:2px solid #000; border-bottom:2px solid #000; }
+.paper .sig { display:grid; grid-template-columns:2fr 1fr; gap:26px 30px; margin-top:34px; break-inside:avoid; page-break-inside:avoid; }
+.paper .sig div { border-top:1px solid #000; padding-top:3px; font-size:9pt; }
+.paper .foot { margin-top:14px; font-size:7.5pt; color:#555; text-align:center; }
+
+@media (max-width:760px) {
+  body { font-size:17px; } h1 { font-size:2.1rem; } h2 { font-size:1.45rem; }
+  .opts.two, .opts.three, .side, .fields { grid-template-columns:1fr; }
+  .hero { padding:28px 18px; } .panel { padding:20px 16px; } .paper { padding:.25in; }
+  .top img { height:34px; }
+}
+@page { size:letter; margin:.5in; }
+@media print {
+  body { background:#fff; }
+  .no-print { display:none !important; }
+  main { padding:0; } .wrap { max-width:none; padding:0; }
+  .panel { border:0; box-shadow:none; padding:0; background:none; }
+  .paper { border:0; box-shadow:none; padding:0; margin:0; max-width:none; }
+}
+</style>
+</head>
+<body>
+<header class="top no-print"><div class="wrap">
+  <img id="logoLE" alt="L'Elegance on Lido Beach">
+  <div class="t">Balcony Tile Order</div>
+  <button class="linkbtn" id="restart" hidden>Start over</button>
+</div></header>
+<div class="draft no-print" id="draftBar" hidden>DRAFT pricing – for review only. Do not sign or send an order form yet.</div>
+<main><div class="wrap" id="stage"></div></main>
+<div class="totalbar no-print" id="totalbar" hidden><div class="wrap">
+  <span id="tbUnit"></span><span><small>Your total so far</small> &nbsp;<b id="tbTotal"></b></span>
+</div></div>
+
+<script>const DATA = /*DATA*/null;</script>
+<script>
+(function () {
+  const D = DATA, X = D.text, IMG = D.img;
+  const $ = (s, r) => (r || document).querySelector(s);
+  const stage = $('#stage');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const money = n => n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+  const STEPS = ['tile', 'layout', 'joints', 'trim', 'access', 'details', 'review'];
+  const TITLES = { tile: 'Tile', layout: 'Layout', joints: 'Expansion joints', trim: 'Edge trim', access: 'Access', details: 'Your details', review: 'Review and print' };
+  let S;
+  function reset() {
+    S = { unitNo: null, step: -1, tile: null, layout: null, joints: null, trim: null, access: null,
+          cName: '', cPhone: '', cEmail: '', owner: '', email: '', phone: '', consult: false };
+  }
+  const U = () => D.units[S.unitNo];
+  const openStacks = [...new Set(Object.values(D.units).filter(u => u.season === D.openSeason).map(u => u.stack))].sort();
+
+  function totals() {
+    const u = U(), c = v => Math.round(v * 100);
+    const tile = S.tile == null ? 0 : c(u.tile[S.tile]);
+    const joints = S.joints == null ? 0 : c(u.joints[S.joints]);
+    const trim = S.trim == null ? 0 : c(u.trim[S.trim]);
+    const total = c(u.base) + tile + joints + trim, dep = Math.round(total / 2);
+    return { base: u.base, tile: tile / 100, joints: joints / 100, trim: trim / 100, total: total / 100, deposit: dep / 100, balance: (total - dep) / 100 };
+  }
+  function jointLine() {
+    const u = U(), j = D.jointInfo[u.type];
+    const tail = ' Where possible, joints are placed to avoid falling in front of your doors.';
+    if (typeof j.count === 'number')
+      return 'Your Type ' + u.type + ' balcony: ' + j.count + ' expansion joints across the tile, about ' + Math.round(j.lf) + ' linear feet, approximately every ' + j.spacing + ' feet.' + tail;
+    return 'Your balcony: expansion joint count and locations per our field layout, approximately every ' + j.spacing + ' feet on ground-floor terraces.' + tail;
+  }
+  function chrome() {
+    const inFlow = S.unitNo && S.step >= 0;
+    $('#restart').hidden = !S.unitNo;
+    $('#totalbar').hidden = !inFlow;
+    if (inFlow) { $('#tbUnit').textContent = 'Unit ' + S.unitNo; $('#tbTotal').textContent = money(totals().total); }
+  }
+  function show(html) {
+    stage.innerHTML = html; chrome(); window.scrollTo(0, 0);
+    const h = $('h1,h2', stage); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  }
+
+  /* ---------- start ---------- */
+  function start(prefill, err) {
+    reset();
+    show(`<section class="hero">
+      <h1>Start Here</h1>
+      <p class="lead">Enter your unit number. We'll walk you through each balcony tile decision, show the prices for your balcony, and build your order form, ready to print and sign.</p>
+      <form class="unit-form" id="unitForm" novalidate>
+        <label for="unitInput">What is your unit number?</label>
+        <div class="unit-row">
+          <input id="unitInput" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="999" value="${esc(prefill || '')}">
+          <button class="btn big" type="submit">Start</button>
+        </div>
+      </form>
+      ${err ? `<div class="msg err" role="alert">${err}</div>` : ''}
+    </section>`);
+    $('#unitForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const raw = $('#unitInput').value.trim(), no = raw.replace(/\D/g, '').replace(/^0+/, '');
+      if (!no) return start('', 'Please type your unit number, for example 999.');
+      const u = D.units[no];
+      if (!u) return start(raw, `We couldn't find unit <b>${esc(raw)}</b>. Units are numbered floor then stack: 201–210 up to 1101–1110, plus 101, 102, 105, 106, 107 and 110 on the ground floor. Please check the number and try again.`);
+      S.unitNo = no;
+      if (u.season !== D.openSeason) return wait();
+      intro();
+    });
+    $('#unitInput').focus();
+  }
+  function wait() {
+    const u = U();
+    show(`<section class="hero" style="text-align:left">
+      <h1>Unit ${esc(S.unitNo)}: please check back next year</h1>
+      <div class="note wait"><p><b>Your balcony is not part of the ${D.openSeason} work.</b> Stack ${esc(u.stack)} is currently planned for the ${u.season} season.</p>
+      <p style="margin:0">There is nothing for you to choose or sign now. The prices, tile choices and terms here apply only to balconies being done in ${D.openSeason} (stacks ${openStacks.join(', ')}), and they will have changed by the time your stack is scheduled. Please come back to this page next year.</p></div>
+      <p class="cap">The season for each stack reflects the Association's current plan and may change.</p>
+      <button class="btn ghost" id="again">Enter a different unit</button>
+    </section>`);
+    $('#again').addEventListener('click', () => start());
+  }
+  function intro() {
+    const u = U();
+    show(`<section class="panel">
+      <h2>Unit ${esc(S.unitNo)}: your balcony</h2>
+      <ul class="facts">
+        <li><b>${D.jointInfo[u.type].count == null ? 'Ground floor' : 'Type ' + esc(u.type)}</b><span>balcony type</span></li>
+        <li><b>${u.sf} sq ft</b><span>tiled area</span></li>
+        <li><b>${u.season}</b><span>proposed season</span></li>
+        <li><b>${money(u.base)}</b><span>base package</span></li>
+      </ul>
+      <h3>What the base package includes</h3>
+      <p>${esc(X.baseDesc)}</p>
+      <div class="note"><b>You have five decisions to make:</b> tile, layout pattern, expansion joints, edge trim, and how we reach your balcony. Each screen shows what an option adds to your base price. Then you print your order form, sign it, and return it with your 50% deposit by <b>${esc(X.deadline)}</b>.</div>
+      <div class="nav"><button class="btn ghost" id="back">Not my unit</button><button class="btn" id="next">Continue</button></div>
+    </section>`);
+    $('#back').addEventListener('click', () => start());
+    $('#next').addEventListener('click', () => go(0));
+  }
+
+  /* ---------- steps ---------- */
+  function priceTag(p) { return p > 0 ? `<span class="opt-price">+ ${money(p)}</span>` : `<span class="opt-price zero">No added cost</span>`; }
+  function cards(key, items, cls) {
+    return `<div class="opts ${cls || ''}" role="radiogroup">` + items.map((o, i) => `
+      <label class="opt${o.media ? '' : ' nomedia'}${S[key] === i ? ' sel' : ''}">
+        <input type="radio" name="${key}" value="${i}"${S[key] === i ? ' checked' : ''}>
+        <span class="opt-name">${esc(o.name)}</span>
+        ${o.media ? `<span class="media">${o.media}</span>` : ''}
+        <span class="opt-desc">${esc(o.desc)}</span>
+        ${o.price == null ? '' : priceTag(o.price)}
+      </label>`).join('') + '</div>';
+  }
+  const im = (src, alt) => `<img src="${src}" alt="${esc(alt)}">`;
+  const BODY = {
+    tile() {
+      const u = U();
+      return `<h2>Choose your tile</h2><p>${esc(X.tileIntro)}</p>` +
+        cards('tile', X.tile.map((o, i) => ({ ...o, price: u.tile[i], media: im(IMG.tile[i], o.name + ' close-up') + im(IMG.render[i], o.name + " shown on an L'Elegance balcony") })), 'two') +
+        `<p class="cap">Top: tile close-up. Bottom: rendering on an L'Elegance balcony. Natural shade variation is normal. ${esc(X.scope[1])}</p>`;
+    },
+    layout() {
+      return `<h2>Choose your layout pattern</h2><p>All five patterns are the same price. Drawings show 12x24 tile over about a 10 ft x 6 ft area.</p>` +
+        cards('layout', X.layout.map((o, i) => ({ ...o, price: 0, media: im(IMG.layout[i], o.name + ' pattern') })), 'three');
+    },
+    joints() {
+      const u = U(), plan = u.stack in D.stackPlan && typeof D.jointInfo[u.type].count === 'number' ? IMG.jointPlan[D.stackPlan[u.stack]] : null;
+      return `<h2>Choose your expansion joints</h2>
+        <div class="side"><div><p>${esc(X.jointsIntro)}</p><div class="note"><b>${esc(jointLine())}</b></div></div>
+        <div>${im(IMG.dilexPhoto, 'Schluter DILEX-KSN stainless expansion joint profile')}<div class="cap">Schluter DILEX-KSN profile</div></div></div>` +
+        cards('joints', X.joints.map((o, i) => ({ ...o, price: u.joints[i], media: im(IMG.joints[i], o.name + ' cross-section') })), 'three') +
+        `<p class="cap">${esc(X.jointsNote)} Cross-section drawings are illustrations, not to scale.</p>` +
+        (plan ? `<figure class="plan"><h3>Where the joints go on your balcony</h3>${im(plan, 'Expansion joint layout for your balcony type')}<figcaption>Layout for your balcony type. Final joint locations are set on site at the engineer's spacing.</figcaption></figure>` : '');
+    },
+    trim() {
+      const u = U();
+      return `<h2>Choose your edge trim</h2>
+        <div class="side"><div><p>${esc(X.trimIntro)}</p>${im(IMG.trimSection, 'Cross-section of the edge trim at the handrail post')}</div>
+        <div>${im(IMG.trimPhoto, 'Schluter SCHIENE-E stainless edge profile')}<div class="cap">Schluter SCHIENE-E profile</div></div></div>` +
+        cards('trim', X.trim.map((o, i) => ({ ...o, price: u.trim[i] })), 'two');
+    },
+    access() {
+      return `<h2>Access to your balcony</h2><p>${esc(X.accessIntro)}</p>` +
+        cards('access', X.access.map(o => ({ ...o })), 'three') +
+        `<div id="contact"${S.access === 0 || S.access === 1 ? '' : ' hidden'}>
+          <h3>Who should we contact to schedule?</h3>
+          <p class="cap">Leave these blank if it is the owner; you will enter the owner's details on the next screen.</p>
+          <div class="fields">
+            <div class="full"><label for="cName">Contact name</label><input type="text" id="cName" value="${esc(S.cName)}" autocomplete="off"></div>
+            <div><label for="cPhone">Phone</label><input type="tel" id="cPhone" value="${esc(S.cPhone)}" autocomplete="off"></div>
+            <div><label for="cEmail">Email</label><input type="email" id="cEmail" value="${esc(S.cEmail)}" autocomplete="off"></div>
+          </div></div>`;
+    },
+    details() {
+      return `<h2>Your details</h2><p>FCI needs these to invoice you. They are printed on your order form and are not saved or sent anywhere by this page.</p>
+        <div class="fields">
+          <div class="full"><label for="owner">Owner name(s) – required</label><input type="text" id="owner" value="${esc(S.owner)}" autocomplete="name"></div>
+          <div><label for="email">Billing email – required</label><input type="email" id="email" value="${esc(S.email)}" autocomplete="email"></div>
+          <div><label for="phone">Phone</label><input type="tel" id="phone" value="${esc(S.phone)}" autocomplete="tel"></div>
+        </div>
+        <h3>${esc(X.discTitle)}</h3><p>${esc(X.discText)}</p>
+        <label class="check"><input type="checkbox" id="consult"${S.consult ? ' checked' : ''}><span>${esc(X.discCheck)}</span></label>`;
+    },
+    review() {
+      const t = totals(), row = (k, step, name, amt) => `<tr><td><span class="k">${k} · <button class="linkbtn" style="padding:0;font-size:inherit" data-go="${step}">change</button></span>${esc(name)}</td><td class="n">${amt == null ? '' : money(amt)}</td></tr>`;
+      return `<div class="no-print"><h2>Review and print your order form</h2>
+        <table class="sum">
+          <tr><td><span class="k">Unit ${esc(S.unitNo)}</span>Base balcony package</td><td class="n">${money(t.base)}</td></tr>
+          ${row('Tile', 0, X.tile[S.tile].name, t.tile)}
+          ${row('Layout', 1, X.layout[S.layout].name, 0)}
+          ${row('Expansion joints', 2, X.joints[S.joints].name, t.joints)}
+          ${row('Edge trim', 3, X.trim[S.trim].name, t.trim)}
+          ${row('Access', 4, X.access[S.access].name, null)}
+          <tr class="tot"><td>Total (incl. freight, fuel surcharges &amp; tax)</td><td class="n">${money(t.total)}</td></tr>
+          <tr><td>50% deposit due at signing</td><td class="n">${money(t.deposit)}</td></tr>
+          <tr><td>Balance due at completion</td><td class="n">${money(t.balance)}</td></tr>
+        </table>
+        ${S.joints === 2 ? `<div class="note wait"><b>You chose no expansion joints.</b> ${esc(X.joints[2].desc)}</div>` : ''}
+        <h3>What to do now</h3>
+        <ol class="todo"><li>Print the order form below.</li><li>Sign and date it.</li>
+          <li>Return it to FCI Sarasota with your 50% deposit of <b>${money(t.deposit)}</b> by <b>${esc(X.deadline)}</b>. FCI will confirm your total in writing.</li></ol>
+        <div class="printrow"><button class="btn big" id="print">Print my order form</button><span class="cap">To save a copy instead, choose "Save as PDF" as the printer.</span></div>
+        </div>` + paper();
+    }
+  };
+
+  function valid() {
+    const k = STEPS[S.step];
+    if (k === 'details' || k === 'review') return true;
+    return S[k] != null;
+  }
+  function go(i) {
+    S.step = i;
+    const k = STEPS[i], last = i === STEPS.length - 1;
+    show(`<div class="progress no-print"><span class="dots">${STEPS.map((s, n) => `<i class="${n < i ? 'done' : n === i ? 'now' : ''}"></i>`).join('')}</span>
+        <span>Step ${i + 1} of ${STEPS.length}: ${TITLES[k]}</span></div>
+      <section class="panel">${BODY[k]()}
+        <p class="errline no-print" id="err" role="alert"></p>
+        <div class="nav no-print"><button class="btn ghost" id="back">Back</button>${last ? '' : `<button class="btn" id="next">${i === STEPS.length - 2 ? 'Build my order form' : 'Next'}</button>`}</div>
+      </section>`);
+    const next = $('#next');
+    if (next) next.disabled = !valid();
+    stage.querySelectorAll('input[type=radio]').forEach(r => r.addEventListener('change', () => {
+      S[r.name] = +r.value;
+      stage.querySelectorAll('.opt').forEach(l => l.classList.toggle('sel', $('input', l).checked));
+      if (k === 'access') $('#contact').hidden = !(S.access === 0 || S.access === 1);
+      next.disabled = !valid(); chrome();
+    }));
+    stage.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(+b.dataset.go)));
+    $('#back').addEventListener('click', () => { keep(); i === 0 ? intro() : go(i - 1); });
+    if (next) next.addEventListener('click', () => {
+      keep();
+      if (k === 'details') {
+        const badOwner = !S.owner, badEmail = !/^\S+@\S+\.\S+$/.test(S.email);
+        $('#owner').classList.toggle('bad', badOwner); $('#email').classList.toggle('bad', badEmail);
+        if (badOwner || badEmail) {
+          $('#err').textContent = badOwner ? 'Please enter the owner name(s).' : 'Please enter a billing email address, for example name@example.com.';
+          (badOwner ? $('#owner') : $('#email')).focus(); return;
+        }
+      }
+      go(i + 1);
+    });
+    const p = $('#print'); if (p) p.addEventListener('click', () => window.print());
+  }
+  function keep() {
+    const v = id => { const e = $('#' + id); return e ? e.value.trim() : null; };
+    for (const id of ['cName', 'cPhone', 'cEmail', 'owner', 'email', 'phone']) { const x = v(id); if (x != null) S[id] = x; }
+    const c = $('#consult'); if (c) S.consult = c.checked;
+  }
+
+  /* ---------- the printed order form ---------- */
+  function paper() {
+    const u = U(), t = totals(), box = on => `<span class="box">${on ? '✔' : '&nbsp;'}</span>`;
+    const table = (items, sel, prices, col2) => `<table class="o"><tr><th>Option</th><th>${col2}</th>${prices ? '<th>Price</th>' : ''}<th>Select</th></tr>` +
+      items.map((o, i) => `<tr class="${i === sel ? 'on' : ''}"><td class="nm">${esc(o.name)}</td><td>${esc(o.desc)}</td>${prices ? `<td class="p">${money(prices[i])}</td>` : ''}<td class="c">${box(i === sel)}</td></tr>`).join('') + '</table>';
+    const needContact = S.access === 0 || S.access === 1, same = !S.cName && !S.cPhone && !S.cEmail;
+    const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    return `<div class="paper">
+      <div class="ph"><img src="${IMG.logoFci}" alt="Floor Coverings International"><img class="le" src="${IMG.logoLE}" alt="L'Elegance on Lido Beach"></div>
+      <div class="hd"><div class="f">${esc(X.fciName)}</div><div class="s">${esc(X.fciLine)}</div><div class="s">${esc(X.endorsed)}</div>
+        <div class="tt">${esc(X.formTitle)}</div><div class="s">${esc(X.building)}</div></div>
+      ${D.draft ? '<div class="pdraft">DRAFT PRICING – FOR REVIEW ONLY – NOT FOR SIGNATURE</div>' : ''}
+      <table class="id">
+        <tr><td class="l">Unit #</td><td>${esc(S.unitNo)}</td><td class="l">Season</td><td>${u.season}</td></tr>
+        <tr><td class="l">Balcony type</td><td>${esc(u.type)}</td><td class="l">Net SF</td><td>${u.sf}</td></tr>
+        <tr><td class="l">Owner name(s)</td><td colspan="3">${esc(S.owner)}</td></tr>
+        <tr><td class="l">Billing email</td><td>${esc(S.email)}</td><td class="l">Phone</td><td>${esc(S.phone)}</td></tr>
+      </table>
+      <div class="psec"><h4>${esc(X.baseTitle)}</h4><p>${esc(X.baseDesc)}</p>
+        <table class="o"><tr class="on"><td>${esc(X.baseLabel)}</td><td class="p">${money(u.base)}</td></tr></table></div>
+      <div class="psec"><h4>${esc(X.tileTitle)}</h4><p>${esc(X.tileIntro)}</p>${table(X.tile, S.tile, u.tile, 'What you get')}</div>
+      <div class="psec"><h4>${esc(X.layoutTitle)}</h4>${table(X.layout, S.layout, X.layout.map(() => 0), 'What you get')}</div>
+      <div class="psec"><h4>${esc(X.jointsTitle)}</h4><p>${esc(X.jointsIntro)}</p><p><b>${esc(jointLine())}</b></p>${table(X.joints, S.joints, u.joints, 'What you get')}<p style="margin-top:3px">${esc(X.jointsNote)}</p></div>
+      <div class="psec"><h4>${esc(X.trimTitle)}</h4><p>${esc(X.trimIntro)}</p>${table(X.trim, S.trim, u.trim, 'What you get')}</div>
+      <div class="psec"><h4>${esc(X.accessTitle)}</h4><p>${esc(X.accessIntro)}</p>${table(X.access, S.access, null, 'How it works')}
+        ${needContact ? `<table class="id" style="margin-top:4px"><tr><td class="l">Scheduling contact</td><td>${same ? 'Same as owner above' : esc(S.cName)}</td><td class="l">Phone</td><td>${same ? '' : esc(S.cPhone)}</td></tr>${same ? '' : `<tr><td class="l">Email</td><td colspan="3">${esc(S.cEmail)}</td></tr>`}</table>` : ''}</div>
+      <div class="psec"><h4>YOUR BALCONY TOTAL</h4><table class="t">
+        <tr><td>Base package</td><td class="p">${money(t.base)}</td></tr>
+        <tr><td>Tile upgrade</td><td class="p">${money(t.tile)}</td></tr>
+        <tr><td>Expansion joints</td><td class="p">${money(t.joints)}</td></tr>
+        <tr><td>Marine-grade stainless edge trim</td><td class="p">${money(t.trim)}</td></tr>
+        <tr class="tot"><td>TOTAL (incl. freight, fuel surcharges &amp; tax)</td><td class="p">${money(t.total)}</td></tr>
+        <tr><td>50% deposit due at signing</td><td class="p">${money(t.deposit)}</td></tr>
+        <tr><td>Balance due at completion</td><td class="p">${money(t.balance)}</td></tr></table></div>
+      <div class="psec"><h4>${esc(X.discTitle)}</h4><p>${esc(X.discText)}</p><p>${box(S.consult)} ${esc(X.discCheck)}</p></div>
+      <div class="psec"><h4>${esc(X.warrantyTitle)}</h4>${X.warranty.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+      <div class="psec"><h4>${esc(X.payTitle)}</h4>${X.pay.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+      <div class="psec"><h4>${esc(X.scopeTitle)}</h4>${X.scope.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+      <div class="sig"><div>Owner signature</div><div>Date</div><div>FCI Sarasota</div><div>Date</div></div>
+      <div class="foot">Unit ${esc(S.unitNo)} · prepared ${today} from FCI price list “${esc(D.source)}”</div>
+    </div>`;
+  }
+
+  $('#logoLE').src = IMG.logoLE;
+  $('#draftBar').hidden = !D.draft;
+  $('#restart').addEventListener('click', () => { if (confirm('Start over? Your choices will be cleared.')) start(); });
+  start();
+})();
+</script>
+</body>
+</html>
