@@ -9,11 +9,16 @@ get a "no waterproofing work is required" message instead. GitHub Pages serves
 that file, so commit and push after a rebuild. Re-run it whenever FCI sends a
 new workbook; keep the workbook itself out of this repository.
 
-The other pages (index.html, owner-balcony-tile.html, pool-upper-patio.html,
-tile-technical-info.html, with site.css and img/) are written by hand and are
-not touched by this script.
+It also writes owner-balcony-tile.html from owner-balcony-tile.template.html,
+filling in the tiles and layouts (names, descriptions, pictures as
+img/guide-*) so that page offers what the workbook offers.
+
+The other pages (index.html, pool-upper-patio.html, tile-technical-info.html,
+with site.css and the rest of img/) are written by hand and are not touched by
+this script.
 """
 import base64
+import html
 import io
 import json
 import os
@@ -74,6 +79,57 @@ def png(data, maxw, colors=None, keep_alpha=False):
     buf = io.BytesIO()
     im.save(buf, "PNG", optimize=True)
     return uri(buf, "image/png")
+
+
+def save(data_uri, name):
+    """Write a picture built by jpg()/png() as a file in img/."""
+    with open(os.path.join(HERE, "img", name), "wb") as f:
+        f.write(base64.b64decode(data_uri.split(",", 1)[1]))
+
+
+def balcony_page(txt, img):
+    """Write owner-balcony-tile.html: the tile and layout choices as the workbook has them."""
+    def split(name):  # 'X (included)' -> ('X', 'Included'); anything else is an upgrade / no charge
+        if name.lower().endswith("(included)"):
+            return name[:name.rfind("(")].strip(), True
+        return name, False
+
+    tiles = []
+    for i, t in enumerate(txt["tile"]):
+        save(img["tile"][i], f"guide-tile-{i + 1}.jpg")
+        save(img["render"][i], f"guide-render-{i + 1}.jpg")
+        name, included = split(t["name"])
+        badge = '<span class="badge inc">Included</span>' if included else '<span class="badge">Upgrade</span>'
+        tiles.append(
+            f'    <div class="card">\n'
+            f'      <img src="img/guide-tile-{i + 1}.jpg" alt="{html.escape(name)}: tile close-up">\n'
+            f'      <img src="img/guide-render-{i + 1}.jpg" alt="{html.escape(name)}: rendering on a balcony">\n'
+            f'      <div class="body"><h3>{html.escape(name)}</h3>{badge}<p>{html.escape(t["desc"])}</p></div>\n'
+            f'    </div>')
+    layouts = []
+    for i, t in enumerate(txt["layout"]):
+        save(img["layout"][i], f"guide-layout-{i + 1}.png")
+        name, included = split(t["name"])
+        badge = '<span class="badge inc">Included</span>' if included else ""
+        layouts.append(
+            f'    <div class="card">\n'
+            f'      <img src="img/guide-layout-{i + 1}.png" alt="{html.escape(name)} layout pattern">\n'
+            f'      <div class="body"><h3>{html.escape(name)}</h3>{badge}<p>{html.escape(t["desc"])}</p></div>\n'
+            f'    </div>')
+
+    with open(os.path.join(HERE, "owner-balcony-tile.template.html"), encoding="utf-8") as f:
+        page = f.read()
+    fills = {"<!--TILE_INTRO-->": html.escape(txt["tileIntro"]), "<!--TILES-->": "\n".join(tiles),
+             "<!--LAYOUTS-->": "\n".join(layouts), "<!--TILE_COUNT-->": str(len(tiles)),
+             "<!--LAYOUT_COUNT-->": str(len(layouts))}
+    for marker, value in fills.items():
+        if marker not in page:
+            fail(f"owner-balcony-tile.template.html must contain the marker {marker}")
+        page = page.replace(marker, value)
+    page = page.replace("<!DOCTYPE html>", "<!DOCTYPE html>\n<!-- Written by build.py from "
+                        "owner-balcony-tile.template.html: edit the template, not this file. -->", 1)
+    with open(os.path.join(HERE, "owner-balcony-tile.html"), "w", encoding="utf-8") as f:
+        f.write(page)
 
 
 def main():
@@ -207,6 +263,8 @@ def main():
     out = os.path.join(HERE, "start.html")  # the wizard; index.html is the site's home page
     with open(out, "w", encoding="utf-8") as f:
         f.write(tpl.replace(marker, blob))
+
+    balcony_page(txt, img)
 
     open_units = sorted(int(k) for k, u in units.items() if u["season"] == data["openSeason"])
     print(f"wrote {out} ({os.path.getsize(out) // 1024} KB)")
