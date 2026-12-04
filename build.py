@@ -99,7 +99,7 @@ def balcony_page(txt, img):
         save(img["tile"][i], f"guide-tile-{i + 1}.jpg")
         save(img["render"][i], f"guide-render-{i + 1}.jpg")
         name, included = split(t["name"])
-        badge = '<span class="badge inc">Included</span>' if included else '<span class="badge">Upgrade</span>'
+        badge = '<span class="badge inc">Base Price</span>' if included else '<span class="badge">Upgrade</span>'
         tiles.append(
             f'    <div class="card">\n'
             f'      <img src="img/guide-tile-{i + 1}.jpg" alt="{html.escape(name)}: tile close-up">\n'
