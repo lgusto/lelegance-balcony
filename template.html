@@ -219,10 +219,20 @@ ol.todo { padding-left:1.3em; } ol.todo li { margin-bottom:.4em; }
       const u = D.units[no];
       if (!u) return start(raw, `We couldn't find unit <b>${esc(raw)}</b>. Units are numbered floor then stack: 201–210 up to 1101–1110, plus 101, 102, 105, 106, 107 and 110 on the ground floor. Please check the number and try again.`);
       S.unitNo = no;
+      if (D.notRequired[no]) return rebuilt();
       if (u.season !== D.openSeason) return wait();
       intro();
     });
     $('#unitInput').focus();
+  }
+  function rebuilt() {
+    show(`<section class="hero" style="text-align:left">
+      <h1>Unit ${esc(S.unitNo)}: no work required in ${D.openSeason}</h1>
+      <div class="note"><p style="margin:0"><b>Our records show that your balcony was rebuilt in ${D.notRequired[S.unitNo]}. No waterproofing work is required in ${D.openSeason}.</b></p></div>
+      <p>There is nothing for you to choose or sign. If you believe this is not correct, please contact the Association.</p>
+      <button class="btn ghost" id="again">Enter a different unit</button>
+    </section>`);
+    $('#again').addEventListener('click', () => start());
   }
   function wait() {
     const u = U();

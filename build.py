@@ -4,7 +4,8 @@
 
 Reads the unit schedule, prices, order-form wording and pictures from the
 workbook and writes them into template.html, producing one self-contained
-index.html in this folder. GitHub Pages serves that file, so commit and push
+index.html in this folder. Units listed in not-required.csv (unit, year rebuilt)
+get a "no waterproofing work is required" message instead. GitHub Pages serves that file, so commit and push
 after a rebuild. Re-run it whenever FCI sends a new workbook; keep the workbook
 itself out of this repository.
 """
@@ -169,7 +170,23 @@ def main():
     stack_plan = {"01": "A", "06": "A", "02": "B", "07": "B", "10": "C10", "08": "C08",
                   "05": "D05", "03": "D03", "04": "E", "09": "E"}
 
+    # ---- balconies already rebuilt: no waterproofing work, so no order form ----
+    not_required = {}
+    nr_path = os.path.join(HERE, "not-required.csv")
+    if os.path.exists(nr_path):
+        with open(nr_path, encoding="utf-8-sig") as f:
+            for n, line in enumerate(f, 1):
+                parts = [p.strip() for p in line.split(",")]
+                if n == 1 or not parts[0]:
+                    continue  # header or blank line
+                if len(parts) < 2 or not parts[0].isdigit() or not parts[1].isdigit():
+                    fail(f"not-required.csv line {n}: expected 'unit,year', got '{line.strip()}'")
+                if parts[0] not in units:
+                    fail(f"not-required.csv line {n}: unit {parts[0]} is not in the Unit Schedule")
+                not_required[parts[0]] = int(parts[1])
+
     data = {
+        "notRequired": not_required,
         "source": os.path.basename(src),
         "draft": "draft" in os.path.basename(src).lower(),
         "openSeason": min(u["season"] for u in units.values()),
