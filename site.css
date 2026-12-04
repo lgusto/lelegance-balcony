@@ -1,0 +1,75 @@
+/* Shared styles for the site pages (index, owner-balcony-tile, pool-upper-patio,
+   tile-technical-info). The wizard, start.html, carries its own styles. */
+:root { --navy:#1f3a5f; --gold:#a98a52; --gold-dark:#8a6f3e; --teal:#2a8f96; --ink:#222; --muted:#5d6670;
+        --line:#d9dde2; --bg:#f5f3ee; --card:#fff; }
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; font:18px/1.6 "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; color:var(--ink); background:#fff; }
+img { max-width:100%; height:auto; display:block; }
+a { color:var(--teal); }
+h1, h2, h3 { color:var(--navy); line-height:1.2; margin:0 0 .6em; font-weight:600; }
+h1 { font-size:2.6rem; } h2 { font-size:1.9rem; } h3 { font-size:1.25rem; }
+p { margin:0 0 .9em; }
+ul, ol { margin:0 0 .9em; padding-left:1.4em; }
+li { margin-bottom:.3em; }
+.wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+
+/* top bar */
+.top { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10; }
+.top .wrap { display:flex; align-items:center; gap:8px 22px; flex-wrap:wrap; padding-top:10px; padding-bottom:10px; }
+.top .site { font-weight:700; color:var(--navy); text-decoration:none; margin-right:auto; }
+.top nav { display:flex; gap:4px 18px; flex-wrap:wrap; align-items:center; }
+.top nav a { color:var(--navy); text-decoration:none; font-size:.95rem; padding:4px 0; border-bottom:2px solid transparent; }
+.top nav a:hover, .top nav a[aria-current] { border-bottom-color:var(--gold); }
+.btn { display:inline-block; font-weight:700; border-radius:10px; padding:12px 24px; background:var(--gold); color:#fff; text-decoration:none; }
+.btn:hover { background:var(--gold-dark); }
+.top nav a.btn { color:#fff; padding:8px 16px; border-bottom:0; }
+.btn.big { font-size:1.7rem; padding:14px 46px; letter-spacing:.02em; }
+
+/* page title band */
+.hero { background:var(--navy); color:#fff; text-align:center; padding:64px 20px; }
+.hero h1 { color:#fff; font-size:3rem; margin:0; font-weight:500; }
+.hero.home { padding:72px 20px; }
+.hero.home h1 { margin-bottom:.7em; }
+.hero p { margin:.9em auto 0; max-width:620px; color:#e4e9f0; }
+
+section { padding:44px 0; }
+section.tint { background:var(--bg); }
+section > .wrap > h1, section > .wrap > h2 { text-align:center; }
+
+/* picture beside text */
+.split { display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center; }
+.split img { border-radius:10px; margin:0 auto; }
+.narrow { max-width:720px; margin:0 auto; }
+
+/* rows of cards */
+.cards { display:grid; gap:24px; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; text-align:center; }
+.card img { width:100%; aspect-ratio:16/10; object-fit:cover; }
+.card .body { padding:16px 16px 8px; }
+.card h3 { margin-bottom:.4em; }
+.card p { color:#333; font-size:.98rem; }
+.cards.tiles .card img { aspect-ratio:1/2; }
+.cards.tiles { grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); }
+.cards.plain .card { border:0; background:none; }
+.cards.plain .card img { aspect-ratio:auto; object-fit:contain; }
+.cards.square .card img { aspect-ratio:1/1; }
+
+.notice { background:#fff3cd; color:#6b4e00; border:1px solid #e6cf85; border-radius:10px; text-align:center;
+          padding:16px 20px; font-weight:700; font-size:1.15rem; margin:0; }
+.stack { display:grid; gap:24px; }
+.stack img, .figure img { border:1px solid var(--line); border-radius:10px; margin:0 auto; }
+.pair { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:24px; }
+.cta { text-align:center; }
+.cta p { color:var(--muted); margin-top:.9em; }
+.standard { font-weight:600; }
+
+footer { border-top:1px solid var(--line); padding:22px 0 40px; color:var(--muted); font-size:.9rem; text-align:center; }
+
+@media (max-width:720px) {
+  body { font-size:17px; }
+  h1 { font-size:2rem; } h2 { font-size:1.5rem; }
+  .hero h1 { font-size:2.1rem; }
+  .split { grid-template-columns:1fr; }
+  section { padding:32px 0; }
+}

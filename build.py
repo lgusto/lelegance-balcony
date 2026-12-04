@@ -1,13 +1,17 @@
-"""Build index.html, the Start Here wizard, from FCI's balcony pricing workbook.
+"""Build start.html, the Start Here wizard, from FCI's balcony pricing workbook.
 
     python build.py "<path to FCI .xlsx>"
 
 Reads the unit schedule, prices, order-form wording and pictures from the
 workbook and writes them into template.html, producing one self-contained
-index.html in this folder. Units listed in not-required.csv (unit, year rebuilt)
-get a "no waterproofing work is required" message instead. GitHub Pages serves that file, so commit and push
-after a rebuild. Re-run it whenever FCI sends a new workbook; keep the workbook
-itself out of this repository.
+start.html in this folder. Units listed in not-required.csv (unit, year rebuilt)
+get a "no waterproofing work is required" message instead. GitHub Pages serves
+that file, so commit and push after a rebuild. Re-run it whenever FCI sends a
+new workbook; keep the workbook itself out of this repository.
+
+The other pages (index.html, owner-balcony-tile.html, pool-upper-patio.html,
+tile-technical-info.html, with site.css and img/) are written by hand and are
+not touched by this script.
 """
 import base64
 import io
@@ -200,7 +204,7 @@ def main():
     if tpl.count(marker) != 1:
         fail("template.html must contain the marker /*DATA*/null exactly once")
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    out = os.path.join(HERE, "index.html")  # the page GitHub Pages serves
+    out = os.path.join(HERE, "start.html")  # the wizard; index.html is the site's home page
     with open(out, "w", encoding="utf-8") as f:
         f.write(tpl.replace(marker, blob))
 
