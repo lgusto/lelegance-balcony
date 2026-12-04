@@ -109,8 +109,8 @@ def balcony_page(txt, img):
     layouts = []
     for i, t in enumerate(txt["layout"]):
         save(img["layout"][i], f"guide-layout-{i + 1}.png")
-        name, included = split(t["name"])
-        badge = '<span class="badge inc">Included</span>' if included else ""
+        name = split(t["name"])[0]
+        badge = ""  # every layout is free of charge, so none is marked
         layouts.append(
             f'    <div class="card">\n'
             f'      <img src="img/guide-layout-{i + 1}.png" alt="{html.escape(name)} layout pattern">\n'
