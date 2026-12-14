@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin – L'Elegance Waterproofing and Tile</title>
+<link rel="stylesheet" href="site.css">
+<style>
+  .login { max-width:420px; margin:0 auto; text-align:center; }
+  .login input { font:inherit; width:100%; padding:10px 12px; border:2px solid var(--navy); border-radius:10px; margin-bottom:12px; }
+  .login button, .bar button { font:inherit; border:0; cursor:pointer; }
+  .msg { color:#9a3b00; font-weight:600; min-height:1.6em; }
+  .stats { display:grid; gap:14px; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); margin-bottom:22px; }
+  .stat { background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .stat b { display:block; font-size:1.7rem; color:var(--navy); line-height:1.2; }
+  .stat span { font-size:.9rem; color:var(--muted); }
+  .bar { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+  .bar select { font:inherit; padding:6px 8px; }
+  .bar .count { margin-left:auto; color:var(--muted); font-size:.95rem; }
+  .bar button { background:#fff; color:var(--navy); border:2px solid var(--navy); border-radius:8px; padding:6px 14px; font-weight:600; }
+  .scroll { overflow-x:auto; border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:collapse; width:100%; font-size:.92rem; }
+  th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { background:var(--bg); color:var(--navy); position:sticky; top:0; }
+  td.num { text-align:right; }
+  tr:last-child td { border-bottom:0; }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="site" href="./">L'Elegance Waterproofing and Tile</a>
+  <nav><a href="./">Home</a></nav>
+</div></header>
+
+<main>
+<section><div class="wrap">
+  <h1>Site activity</h1>
+
+  <form class="login" id="login">
+    <p>Enter the admin password to see the activity list.</p>
+    <input type="password" id="pw" autocomplete="current-password" aria-label="Admin password" required>
+    <button class="btn" type="submit" id="go">Show activity</button>
+    <p class="msg" id="msg" role="alert"></p>
+  </form>
+
+  <div id="report" hidden>
+    <div class="stats" id="stats"></div>
+    <div class="bar">
+      <label>Show <select id="filter"></select></label>
+      <button type="button" id="refresh">Refresh</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+  </div>
+</div></section>
+</main>
+
+<script src="track.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var url = window.LE_LOG_URL, password = '', data = null;
+  if (!url) { $('msg').textContent = 'The activity log is not set up yet (no address in track.js).'; $('go').disabled = true; }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function when(iso) {
+    var d = new Date(iso);
+    return isNaN(d) ? iso : d.toLocaleString([], { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  }
+
+  function load() {
+    $('msg').textContent = 'Loading…';
+    return fetch(url, { method: 'POST', body: JSON.stringify({ action: 'list', password: password }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok) { $('msg').textContent = j.error === 'wrong password' ? 'That password is not right.' : 'Could not load the list: ' + j.error; return; }
+        data = j; $('msg').textContent = ''; $('login').hidden = true; $('report').hidden = false; draw();
+      })
+      .catch(function () { $('msg').textContent = 'Could not reach the activity log. Check your connection and try again.'; });
+  }
+
+  function draw() {
+    var col = {}; data.columns.forEach(function (c, i) { col[c] = i; });
+    var rows = data.rows.slice().reverse();   // newest first
+    var by = function (ev) { return rows.filter(function (r) { return r[col.Event] === ev; }); };
+    var distinct = function (list, c) { var s = {}; list.forEach(function (r) { if (r[c]) s[r[c]] = 1; }); return Object.keys(s).length; };
+    var stats = [
+      [by('visit').length, 'page visits'],
+      [distinct(rows, col.Visitor), 'different visitors'],
+      [distinct(by('unit entered'), col.Unit), 'units entered'],
+      [distinct(by('order form created'), col.Unit), 'units with an order form'],
+      [distinct(by('order form printed'), col.Unit), 'units that printed it']
+    ];
+    $('stats').innerHTML = stats.map(function (s) { return '<div class="stat"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>'; }).join('');
+
+    var f = $('filter'), cur = f.value || 'all';
+    var events = ['visit', 'unit entered', 'order form created', 'order form printed'];
+    f.innerHTML = '<option value="all">everything</option><option value="wizard">everything except page visits</option>' +
+      events.map(function (e) { return '<option>' + e + '</option>'; }).join('');
+    f.value = cur;
+    var shown = rows.filter(function (r) {
+      return cur === 'all' || (cur === 'wizard' ? r[col.Event] !== 'visit' : r[col.Event] === cur);
+    });
+    $('head').innerHTML = '<tr>' + data.columns.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr>';
+    $('body').innerHTML = shown.map(function (r) {
+      return '<tr>' + r.map(function (v, i) {
+        return '<td' + (i === col.Total ? ' class="num"' : '') + '>' + esc(i === col.When ? when(v) : v) + '</td>';
+      }).join('') + '</tr>';
+    }).join('') || '<tr><td colspan="' + data.columns.length + '">Nothing recorded yet.</td></tr>';
+    $('count').textContent = shown.length + ' of ' + rows.length + ' rows' +
+      (data.total > rows.length ? ' (the newest ' + rows.length + ' of ' + data.total + '; the Google Sheet has them all)' : '');
+  }
+
+  $('login').addEventListener('submit', function (e) { e.preventDefault(); password = $('pw').value; load(); });
+  $('filter').addEventListener('change', draw);
+  $('refresh').addEventListener('click', load);
+})();
+</script>
+</body>
+</html>

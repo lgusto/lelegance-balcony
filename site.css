@@ -78,3 +78,5 @@ footer { border-top:1px solid var(--line); padding:22px 0 40px; color:var(--mute
   .split { grid-template-columns:1fr; }
   section { padding:32px 0; }
 }
+footer .admin { display:inline-block; margin-left:14px; padding:3px 12px; border:1px solid var(--line); border-radius:8px; color:var(--muted); text-decoration:none; font-size:.85rem; }
+footer .admin:hover { border-color:var(--navy); color:var(--navy); }
