@@ -154,7 +154,6 @@ ol.todo { padding-left:1.3em; } ol.todo li { margin-bottom:.4em; }
   <span id="tbUnit"></span><span><small>Your total so far</small> &nbsp;<b id="tbTotal"></b></span>
 </div></div>
 
-<script src="track.js"></script>
 <script>const DATA = /*DATA*/null;</script>
 <script>
 (function () {
@@ -219,7 +218,6 @@ ol.todo { padding-left:1.3em; } ol.todo li { margin-bottom:.4em; }
       const raw = $('#unitInput').value.trim(), no = raw.replace(/\D/g, '').replace(/^0+/, '');
       if (!no) return start('', 'Please type your unit number, for example 999.');
       const u = D.units[no];
-      track('unit entered', { unit: u ? no : raw.slice(0, 12), result: !u ? 'unit not found' : D.notRequired[no] ? 'rebuilt ' + D.notRequired[no] + ', no work required' : u.season !== D.openSeason ? 'check back next year' : 'wizard started' });
       if (!u) return start(raw, `We couldn't find unit <b>${esc(raw)}</b>. Units are numbered floor then stack: 201–210 up to 1101–1110, plus 101, 102, 105, 106, 107 and 110 on the ground floor. Please check the number and try again.`);
       S.unitNo = no;
       if (D.notRequired[no]) return rebuilt();
@@ -388,16 +386,8 @@ ol.todo { padding-left:1.3em; } ol.todo li { margin-bottom:.4em; }
       }
       go(i + 1);
     });
-    const p = $('#print'); if (p) p.addEventListener('click', () => { track('order form printed', choices()); window.print(); });
-    if (last) {   // the finished order form is on screen: log it once per set of choices
-      const c = choices(), sig = JSON.stringify(c);
-      if (sig !== S.logged) { S.logged = sig; track('order form created', c); }
-    }
+    const p = $('#print'); if (p) p.addEventListener('click', () => window.print());
   }
-  const track = (event, data) => { if (window.leTrack) window.leTrack(event, data); };
-  const plain = o => o ? o.name.replace(/\s*\((included|RECOMMENDED)\)\s*$/i, '').trim() : '';
-  const choices = () => ({ unit: S.unitNo, tile: plain(X.tile[S.tile]), layout: plain(X.layout[S.layout]), joints: plain(X.joints[S.joints]),
-    trim: plain(X.trim[S.trim]), total: money(totals().total) });
   function keep() {
     const v = id => { const e = $('#' + id); return e ? e.value.trim() : null; };
     for (const id of ['cName', 'cPhone', 'cEmail', 'owner', 'email', 'phone']) { const x = v(id); if (x != null) S[id] = x; }
